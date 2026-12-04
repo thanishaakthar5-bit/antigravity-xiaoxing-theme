@@ -33,7 +33,38 @@
 
 > **系统要求**：Windows 10 / 11 + 已安装桌面版 Antigravity（无需安装 Python、Node.js 或任何运行库）。
 
-1. 从本仓库 **Releases** 页面（或直接下载 ZIP）解压到电脑任意目录；
+### 方式 A：发给你的 AI Agent 自动安装（推荐）
+直接把下面这句话复制发给你的 **Antigravity / Claude Code / Cursor / Codex** 即可：
+
+```text
+帮我安装这个 Antigravity 主题：https://github.com/thanishaakthar5-bit/antigravity-xiaoxing-theme
+```
+
+<details>
+<summary><b>🤖 给 AI Agent 的自动安装执行规范（Agent Execution Instructions）</b></summary>
+
+如果你是正在帮助用户安装本主题的 AI Agent，请严格按以下 2 步完成（安全、零依赖、不会因关闭宿主导致中断）：
+
+1. **下载并解压 Release 一键包**（Windows PowerShell）：
+   ```powershell
+   $zip = "$env:TEMP\antigravity-xiaoxing-release-v1.0.zip"
+   $dst = "$env:USERPROFILE\Desktop\antigravity-xiaoxing-theme"
+   Invoke-WebRequest -Uri "https://github.com/thanishaakthar5-bit/antigravity-xiaoxing-theme/releases/download/v1.0.0/antigravity-xiaoxing-release-v1.0.zip" -OutFile $zip -UseBasicParsing
+   New-Item -ItemType Directory -Force -Path $dst | Out-Null
+   Expand-Archive -Path $zip -DestinationPath $dst -Force
+   Remove-Item -Force $zip -ErrorAction SilentlyContinue
+   ```
+2. **启动独立安装窗口（重要：切勿在当前 Agent 终端内直接杀掉 Antigravity 进程，否则会导致安装中断）**：
+   查找解压出的 `安装或更新小星主题.bat`，使用独立进程窗口打开它，或用资源管理器高亮选中它，然后提示用户按一下回车键即可在 3 秒内自动完成挂载并重启生效：
+   ```powershell
+   $bat = Get-ChildItem $dst -Recurse -Filter "安装或更新小星主题.bat" | Select-Object -First 1 -ExpandProperty FullName
+   Start-Process -FilePath "cmd.exe" -ArgumentList "/c `"$bat`""
+   ```
+
+</details>
+
+### 方式 B：手动下载安装
+1. 从本仓库 **[Releases](https://github.com/thanishaakthar5-bit/antigravity-xiaoxing-theme/releases/latest)** 页面下载 `antigravity-xiaoxing-release-v1.0.zip` 并解压到电脑任意目录；
 2. 双击运行 **`安装或更新小星主题.bat`**；
 3. 按提示回车，脚本会自动：
    - 将主题样式、桌宠和启动大片同步到 `%LOCALAPPDATA%\Antigravity-Xiaoxing-Theme`（装完后即使删掉桌面压缩包也不影响运行）；
