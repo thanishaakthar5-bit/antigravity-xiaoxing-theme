@@ -80,7 +80,7 @@ $env:ELECTRON_RUN_AS_NODE = '1'
 $env:ELECTRON_NO_ASAR = '1'
 try {
     $argLine = ('"{0}" install "{1}" "{2}"' -f $PatchScript, $AsarPath, $InstallDir)
-    $proc = Start-Process -FilePath $ExePath -ArgumentList $argLine -Wait -PassThru -NoNewWindow
+    $proc = Start-Process -FilePath "explorer.exe" -ArgumentList "`"$ExePath`"" -ArgumentList $argLine -Wait -PassThru -NoNewWindow
     $patchCode = $proc.ExitCode
 } finally {
     Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
@@ -96,7 +96,7 @@ if ($patchCode -ne 0) {
 }
 
 Write-Host '[4/4] 正在重新启动 Antigravity，准备欣赏小星开场大片...' -ForegroundColor Cyan
-Start-Process -FilePath $ExePath
+Start-Process -FilePath "explorer.exe" -ArgumentList "`"$ExePath`""
 
 Write-Host ''
 Write-Host '============================================================' -ForegroundColor Green

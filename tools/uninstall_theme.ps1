@@ -61,7 +61,7 @@ $env:ELECTRON_RUN_AS_NODE = '1'
 $env:ELECTRON_NO_ASAR = '1'
 try {
     $argLine = ('"{0}" uninstall "{1}" "{2}"' -f $PatchScript, $AsarPath, $InstallDir)
-    $proc = Start-Process -FilePath $ExePath -ArgumentList $argLine -Wait -PassThru -NoNewWindow
+    $proc = Start-Process -FilePath "explorer.exe" -ArgumentList "`"$ExePath`"" -ArgumentList $argLine -Wait -PassThru -NoNewWindow
     $patchCode = $proc.ExitCode
 } finally {
     Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
@@ -75,7 +75,7 @@ if ($patchCode -ne 0) {
 }
 
 Write-Host '[3/3] 正在重新启动 Antigravity...' -ForegroundColor Cyan
-Start-Process -FilePath $ExePath
+Start-Process -FilePath "explorer.exe" -ArgumentList "`"$ExePath`""
 
 Write-Host ''
 Write-Host '★ 已还原为 Antigravity 原版外观！★' -ForegroundColor Green
