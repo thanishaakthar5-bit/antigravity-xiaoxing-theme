@@ -1,0 +1,7 @@
+backups/
+*.bak
+*.tmp
+*.log
+splash-prefs.json
+.DS_Store
+Thumbs.db

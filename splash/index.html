@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Xiaoxing · Antigravity</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* 整屏电影启动舞台（淡出时整层透明溶解，直接透出已加载好的主界面） */
+  #splash-root {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 48%, #151036 0%, #0a081e 56%, #05040f 100%);
+    overflow: hidden;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 620ms ease;
+    cursor: pointer;
+  }
+  #splash-root.is-exiting {
+    opacity: 0;
+    transform: scale(1.035);
+    filter: brightness(1.18);
+    pointer-events: none;
+  }
+
+  /* 顶部可拖拽窗口区 */
+  .drag-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 120px;
+    height: 44px;
+    z-index: 60;
+    -webkit-app-region: drag;
+  }
+
+  /* 原生风格右上角窗口控制按钮 */
+  .window-controls {
+    position: fixed;
+    top: 11px;
+    right: 8px;
+    display: flex;
+    gap: 2px;
+    z-index: 70;
+    -webkit-app-region: no-drag;
+  }
+  .window-controls a {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: rgba(235, 228, 255, 0.78);
+    cursor: default;
+    -webkit-app-region: no-drag;
+    -webkit-user-drag: none;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .window-controls a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .window-controls a.close:hover {
+    background: #e81123;
+    color: #fff;
+  }
+
+  /* 深空微光极光幕布 */
+  .nebula-glow {
+    position: absolute;
+    inset: -12%;
+    background:
+      radial-gradient(ellipse 46% 38% at 24% 26%, rgba(124, 123, 246, 0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 48% 40% at 76% 72%, rgba(213, 136, 245, 0.16) 0%, transparent 66%),
+      radial-gradient(ellipse 32% 28% at 64% 24%, rgba(236, 194, 108, 0.10) 0%, transparent 62%);
+    opacity: 0.9;
+    pointer-events: none;
+    animation: nebula-drift 9s ease-in-out infinite alternate;
+  }
+  @keyframes nebula-drift {
+    from { transform: scale(1) translate3d(0, 0, 0); }
+    to   { transform: scale(1.06) translate3d(-1.2%, 1.0%, 0); }
+  }
+
+  /* 60fps 粒子星尘画布 */
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  /* ========== 第三幕：小星 1080p 60fps 电影睁眼特写层 ========== */
+  #awaken-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    opacity: 0;
+    transform: scale(1.07);
+    filter: brightness(0.75) saturate(1.04);
+    transition:
+      opacity 880ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 3400ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 950ms ease;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #awaken-layer.active {
+    opacity: 1;
+    transform: scale(1.015);
+    filter: brightness(1.02) saturate(1.06);
+  }
+  #awaken-poster,
+  #awaken-end-still,
+  #awaken-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  #awaken-poster { z-index: 1; }
+  #awaken-video { z-index: 2; }
+  #awaken-end-still {
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 420ms ease;
+  }
+  #awaken-end-still.show { opacity: 1; }
+
+  /* 电影级柔焦暗角 + 顶部/底部星幕压暗（突出小星双眸与落版文字） */
+  .cinema-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 76% 72% at 50% 46%, transparent 46%, rgba(6, 4, 18, 0.56) 100%),
+      linear-gradient(180deg, rgba(6, 4, 18, 0.36) 0%, transparent 18%, transparent 72%, rgba(6, 4, 18, 0.72) 100%);
+  }
+
+  /* ========== 第一、二幕：Gemini 四芒星流光勾勒与宽银幕耀斑 ========== */
+  #star-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #star-stage.dissolve {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+
+  #gemini-svg {
+    width: min(30vw, 240px);
+    height: min(30vw, 240px);
+    overflow: visible;
+    filter: drop-shadow(0 0 20px rgba(66, 133, 244, 0.56)) drop-shadow(0 0 42px rgba(155, 114, 203, 0.38));
+  }
+
+  #star-fill {
+    opacity: 0;
+    transform-origin: 100px 100px;
+    transform: scale(0.86);
+    transition: opacity 460ms cubic-bezier(0.16, 1, 0.3, 1), transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #star-fill.lit {
+    opacity: 1;
+    transform: scale(1);
+  }
+  #star-core-shine {
+    opacity: 0;
+    transform-origin: 100px 100px;
+    transform: scale(0.6);
+    transition: opacity 420ms ease, transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #star-core-shine.lit {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  #star-outline {
+    fill: none;
+    stroke: url(#xlStrokeGrad);
+    stroke-width: 3.0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(71, 150, 227, 0.92)) drop-shadow(0 0 20px rgba(155, 114, 203, 0.78));
+  }
+  #star-outline-glow {
+    fill: none;
+    stroke: url(#xlStrokeGrad);
+    stroke-width: 8.5;
+    stroke-linecap: round;
+    opacity: 0.62;
+    filter: blur(5.5px);
+  }
+
+  /* 宽银幕水平耀斑（正宗 Gemini 电光蓝-紫-珊瑚粉 Anamorphic Lens Flare） */
+  #anamorphic-flare {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120vw;
+    height: 4px;
+    transform: translate(-50%, -50%) scaleX(0.02);
+    opacity: 0;
+    z-index: 28;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(27, 161, 227, 0.16) 16%,
+      rgba(66, 133, 244, 0.86) 36%,
+      rgba(235, 246, 255, 0.98) 50%,
+      rgba(155, 114, 203, 0.86) 64%,
+      rgba(217, 101, 112, 0.24) 84%,
+      transparent 100%
+    );
+    box-shadow:
+      0 0 24px 6px rgba(66, 133, 244, 0.64),
+      0 0 58px 14px rgba(155, 114, 203, 0.42);
+    filter: blur(0.6px);
+  }
+  #anamorphic-flare.flash {
+    animation: flare-sweep 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes flare-sweep {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scaleX(0.02) scaleY(0.6); }
+    24%  { opacity: 1; transform: translate(-50%, -50%) scaleX(1.05) scaleY(1.9); }
+    58%  { opacity: 0.78; transform: translate(-50%, -50%) scaleX(1.18) scaleY(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scaleX(1.38) scaleY(0.4); }
+  }
+
+  /* 星心爆发纯白光晕转场 */
+  #burst-bloom {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 42vmax;
+    height: 42vmax;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0;
+    z-index: 26;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      rgba(240, 248, 255, 0.95) 0%,
+      rgba(86, 168, 255, 0.58) 28%,
+      rgba(155, 114, 203, 0.32) 54%,
+      rgba(217, 101, 112, 0.12) 68%,
+      transparent 76%
+    );
+  }
+  #burst-bloom.boom {
+    animation: bloom-flash 1250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes bloom-flash {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.12); }
+    28%  { opacity: 0.96; transform: translate(-50%, -50%) scale(0.92); }
+    62%  { opacity: 0.42; transform: translate(-50%, -50%) scale(1.48); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.15); }
+  }
+
+  /* 电影底部香槟金落版 */
+  #brand-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6.5vh;
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  #brand-caption.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .brand-title {
+    font-size: clamp(13px, 1.35vw, 17px);
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+    background: linear-gradient(90deg, #d7ceff 0%, #fff4dc 38%, #f3cd82 54%, #e8c7ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 18px rgba(124, 123, 246, 0.42);
+  }
+  .brand-sub {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
+    color: rgba(232, 224, 255, 0.78);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-sub .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f0c97a;
+    box-shadow: 0 0 10px rgba(240, 201, 122, 0.9);
+    display: none;
+    animation: dot-pulse 1.2s ease-in-out infinite;
+  }
+  .brand-sub.waiting .pulse-dot { display: inline-block; }
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50%      { opacity: 1; transform: scale(1.25); }
+  }
+
+  /* 右下角极低调跳过提示 */
+  .skip-hint {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 40;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(230, 222, 255, 0.42);
+    transition: color 180ms ease;
+    pointer-events: none;
+  }
+  #splash-root:hover .skip-hint {
+    color: rgba(245, 232, 200, 0.72);
+  }
+</style>
+</head>
+<body>
+<div id="splash-root">
+  <div class="drag-bar"></div>
+  <div id="win-controls-mount"></div>
+  <div class="nebula-glow"></div>
+
+  <!-- 第三幕：小星 1080p 60fps 睁眼特写 -->
+  <div id="awaken-layer">
+    <img id="awaken-poster" src="../assets/splash/frame-closed.webp" alt="" />
+    <video id="awaken-video" muted playsinline preload="auto">
+      <source src="../assets/splash/xiaoxing-awaken.mp4" type="video/mp4" />
+    </video>
+    <img id="awaken-end-still" src="../assets/splash/frame-open.webp" alt="" />
+  </div>
+  <div class="cinema-vignette"></div>
+
+  <!-- 60fps 星尘粒子画布 -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 第一、二幕：Gemini 四芒星一笔勾勒与燃亮 -->
+  <div id="star-stage">
+    <svg id="gemini-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 正宗 Google Gemini 官方电光蓝 → 宝石蓝 → 紫罗兰 → 珊瑚玫红渐变 -->
+        <linearGradient id="xlStrokeGrad" x1="12%" y1="10%" x2="88%" y2="90%">
+          <stop offset="0%" stop-color="#1BA1E3" />
+          <stop offset="34%" stop-color="#4285F4" />
+          <stop offset="70%" stop-color="#9B72CB" />
+          <stop offset="100%" stop-color="#D96570" />
+        </linearGradient>
+        <linearGradient id="xlFillGrad" x1="14%" y1="12%" x2="86%" y2="88%">
+          <stop offset="0%" stop-color="#1BA1E3" />
+          <stop offset="32%" stop-color="#4285F4" />
+          <stop offset="68%" stop-color="#9B72CB" />
+          <stop offset="100%" stop-color="#D96570" />
+        </linearGradient>
+        <radialGradient id="xlCoreShine" cx="50%" cy="50%" r="48%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+          <stop offset="38%" stop-color="#cfe6ff" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#4285F4" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- 经典 Gemini 四芒星完整闭环路径 -->
+      <path id="star-fill"
+        d="M 100 10 C 106 66 134 94 190 100 C 134 106 106 134 100 190 C 94 134 66 106 10 100 C 66 94 94 66 100 10 Z"
+        fill="url(#xlFillGrad)" />
+      <path id="star-core-shine"
+        d="M 100 10 C 106 66 134 94 190 100 C 134 106 106 134 100 190 C 94 134 66 106 10 100 C 66 94 94 66 100 10 Z"
+        fill="url(#xlCoreShine)" />
+      <path id="star-outline-glow"
+        d="M 100 10 C 106 66 134 94 190 100 C 134 106 106 134 100 190 C 94 134 66 106 10 100 C 66 94 94 66 100 10 Z" />
+      <path id="star-outline"
+        d="M 100 10 C 106 66 134 94 190 100 C 134 106 106 134 100 190 C 94 134 66 106 10 100 C 66 94 94 66 100 10 Z" />
+    </svg>
+  </div>
+
+  <div id="burst-bloom"></div>
+  <div id="anamorphic-flare"></div>
+
+  <!-- 电影底部落版 -->
+  <div id="brand-caption">
+    <div class="brand-title">✦ Xiaoxing · Antigravity ✦</div>
+    <div class="brand-sub" id="brand-sub">
+      <span class="pulse-dot"></span>
+      <span id="brand-sub-text">小星已就位</span>
+    </div>
+  </div>
+
+  <div class="skip-hint">单击或按 Esc 跳过</div>
+
+  <audio id="startup-audio" preload="auto">
+    <source src="../assets/splash/startup-chime.mp3" type="audio/mpeg" />
+    <source src="../assets/splash/startup-chime.wav" type="audio/wav" />
+  </audio>
+</div>
+
+<script>
+(() => {
+  const qs = new URLSearchParams(window.location.search);
+  const TOKEN = qs.get('token') || '';
+  const SOUND_ON = qs.get('sound') !== '0';
+  const IS_REPLAY = qs.get('replay') === '1';
+  const IS_STANDALONE = !TOKEN;
+  const ACTION_ORIGIN = 'https://agy-loading.invalid';
+
+  // 1. 挂载原生窗口控制按钮（仅 Electron 实际启动页带 token 时显示）
+  if (TOKEN && qs.get('controls') === '1') {
+    const mount = document.getElementById('win-controls-mount');
+    const defs = [
+      { id: 'minimize', label: '最小化', svg: '<path d="M1.5 6.5h10"/>' },
+      { id: 'maximize', label: '最大化', svg: '<rect x="1.5" y="1.5" width="10" height="10" rx="1.6"/>' },
+      { id: 'close',    label: '关闭',   svg: '<path d="M2 2l9 9M11 2l-9 9"/>' },
+    ];
+    const bar = document.createElement('div');
+    bar.className = 'window-controls';
+    for (const d of defs) {
+      const a = document.createElement('a');
+      a.className = d.id;
+      a.href = `${ACTION_ORIGIN}/${d.id}?token=${encodeURIComponent(TOKEN)}`;
+      a.title = d.label;
+      a.innerHTML = `<svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${d.svg}</svg>`;
+      a.addEventListener('click', (e) => e.stopPropagation());
+      bar.appendChild(a);
+    }
+    mount.appendChild(bar);
+  }
+
+  // 2. 启动音效播放
+  const audioEl = document.getElementById('startup-audio');
+  if (SOUND_ON && audioEl) {
+    audioEl.volume = 0.78;
+    audioEl.play().catch(() => {});
+  }
+
+  // 3. Canvas 60fps 粒子星尘 & 流光笔尖引擎
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const ambientStars = [];
+  const trailParticles = [];
+  let penTip = null; // { x, y, alpha }
+
+  function resizeCanvas() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  for (let i = 0; i < 62; i++) {
+    ambientStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.7 + Math.random() * 1.9,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -0.06 - Math.random() * 0.24,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025,
+      hue: Math.random() < 0.35 ? '#f7d996' : (Math.random() < 0.65 ? '#c6b4ff' : '#f4a8dc'),
+    });
+  }
+
+  function spawnTrail(x, y, burst) {
+    const n = burst ? 42 : 3;
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = burst ? (1.4 + Math.random() * 5.2) : (0.3 + Math.random() * 1.35);
+      trailParticles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (burst ? 0.3 : 0.15),
+        r: burst ? (1.3 + Math.random() * 2.8) : (0.9 + Math.random() * 1.9),
+        life: 1,
+        decay: burst ? (0.012 + Math.random() * 0.016) : (0.022 + Math.random() * 0.02),
+        color: Math.random() < 0.34 ? '#38B6FF' : (Math.random() < 0.62 ? '#4285F4' : (Math.random() < 0.84 ? '#9B72CB' : '#D96570')),
+      });
+    }
+  }
+
+  // 4. SVG 四芒星一笔流光路径参数
+  const svgEl = document.getElementById('gemini-svg');
+  const outline = document.getElementById('star-outline');
+  const outlineGlow = document.getElementById('star-outline-glow');
+  const starFill = document.getElementById('star-fill');
+  const starCoreShine = document.getElementById('star-core-shine');
+  const starStage = document.getElementById('star-stage');
+  const burstBloom = document.getElementById('burst-bloom');
+  const flareEl = document.getElementById('anamorphic-flare');
+  const awakenLayer = document.getElementById('awaken-layer');
+  const awakenVideo = document.getElementById('awaken-video');
+  const awakenEndStill = document.getElementById('awaken-end-still');
+  const brandCaption = document.getElementById('brand-caption');
+  const brandSub = document.getElementById('brand-sub');
+  const brandSubText = document.getElementById('brand-sub-text');
+  const rootEl = document.getElementById('splash-root');
+
+  const pathLen = outline.getTotalLength();
+  outline.style.strokeDasharray = `${pathLen}`;
+  outline.style.strokeDashoffset = `${pathLen}`;
+  outlineGlow.style.strokeDasharray = `${pathLen}`;
+  outlineGlow.style.strokeDashoffset = `${pathLen}`;
+
+  function easeInOutCubic(x) {
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+
+  // 5. 主进程就绪状态 & 退场调度
+  let hostReady = IS_REPLAY || IS_STANDALONE;
+  let animFinished = false;
+  let exiting = false;
+
+  window.__XL_SPLASH_HOST_READY__ = () => {
+    hostReady = true;
+    if (animFinished && !exiting) beginExit();
+  };
+
+  function beginExit() {
+    if (exiting) return;
+    exiting = true;
+    rootEl.classList.add('is-exiting');
+    if (audioEl && !audioEl.paused) {
+      // 柔和淡出剩余音量
+      const startVol = audioEl.volume;
+      const t0 = performance.now();
+      const fadeAud = () => {
+        const p = Math.min(1, (performance.now() - t0) / 480);
+        audioEl.volume = Math.max(0, startVol * (1 - p));
+        if (p < 1) requestAnimationFrame(fadeAud);
+        else audioEl.pause();
+      };
+      requestAnimationFrame(fadeAud);
+    }
+    setTimeout(() => {
+      if (TOKEN) {
+        window.location.href = `${ACTION_ORIGIN}/done?token=${encodeURIComponent(TOKEN)}`;
+      } else if (IS_STANDALONE) {
+        // 独立浏览器预览模式：淡出后再自动展示重播按钮提示
+        setTimeout(() => window.location.reload(), 900);
+      }
+    }, 640);
+  }
+
+  // 单击或按 Esc 跳过
+  rootEl.addEventListener('click', () => beginExit());
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') beginExit();
+  });
+
+  // 视频播放完优雅锁定在超清睁眼定格帧，避免黑屏或硬跳
+  if (awakenVideo) {
+    awakenVideo.addEventListener('ended', () => {
+      awakenEndStill.classList.add('show');
+    });
+  }
+
+  // 6. 精确三幕时间轴（0.0s -> 5.55s，完整呈现一笔勾勒 -> 耀斑点亮 -> 60fps 睁眼凝视）
+  const T_TRACE_START = 60;    // 0.06s 开始一笔勾勒
+  const T_TRACE_DUR   = 1180;  // 1.24s 精准闭合
+  const T_IGNITE      = 1240;  // 1.24s 四芒星点亮 + 宽银幕耀斑
+  const T_AWAKEN      = 1580;  // 1.58s 丝滑融切进小星 1080p 60fps 睁眼特写
+  const T_CAPTION     = 3350;  // 3.35s 睁眼瞬间浮现电影落版
+  const T_DONE        = 5550;  // 5.55s 完全睁眼凝视定格后优雅退场
+
+  let ignited = false;
+  let awakened = false;
+  let captioned = false;
+  const startTime = performance.now();
+
+  function frame(now) {
+    const elapsed = now - startTime;
+
+    // 第一幕：SVG 一笔描边 + 同步笔尖坐标粒子拖尾
+    if (elapsed >= T_TRACE_START && elapsed <= T_TRACE_START + T_TRACE_DUR) {
+      const rawP = (elapsed - T_TRACE_START) / T_TRACE_DUR;
+      const p = easeInOutCubic(Math.max(0, Math.min(1, rawP)));
+      const off = pathLen * (1 - p);
+      outline.style.strokeDashoffset = `${off}`;
+      outlineGlow.style.strokeDashoffset = `${off}`;
+
+      const pt = outline.getPointAtLength(pathLen * p);
+      const rect = svgEl.getBoundingClientRect();
+      const sx = rect.left + (pt.x / 200) * rect.width;
+      const sy = rect.top + (pt.y / 200) * rect.height;
+      penTip = { x: sx, y: sy, alpha: 1 };
+      spawnTrail(sx, sy, false);
+    } else if (elapsed > T_TRACE_START + T_TRACE_DUR && !ignited) {
+      ignited = true;
+      outline.style.strokeDashoffset = '0';
+      outlineGlow.style.strokeDashoffset = '0';
+      penTip = null;
+
+      // 第二幕：正宗 Gemini 四芒星骤然燃亮 + 宽银幕耀斑 + 星尘爆发
+      starFill.classList.add('lit');
+      if (starCoreShine) starCoreShine.classList.add('lit');
+      burstBloom.classList.add('boom');
+      flareEl.classList.add('flash');
+      spawnTrail(W * 0.5, H * 0.5, true);
+    }
+
+    // 第三幕：星光融切进小星 1080p 60fps 睁眼特写
+    if (elapsed >= T_AWAKEN && !awakened) {
+      awakened = true;
+      starStage.classList.add('dissolve');
+      awakenLayer.classList.add('active');
+      if (awakenVideo) {
+        awakenVideo.currentTime = 0;
+        awakenVideo.playbackRate = 1.12;
+        awakenVideo.play().catch(() => {
+          // 若视频缺失或受限，平稳渐变到睁眼超清静帧
+          setTimeout(() => awakenEndStill.classList.add('show'), 950);
+        });
+      }
+    }
+
+    if (elapsed >= T_CAPTION && !captioned) {
+      captioned = true;
+      brandCaption.classList.add('show');
+    }
+
+    if (elapsed >= T_DONE && !animFinished) {
+      animFinished = true;
+      if (hostReady) {
+        beginExit();
+      } else {
+        brandSub.classList.add('waiting');
+        brandSubText.textContent = '正在唤醒小星工作台…';
+      }
+    }
+
+    // 绘制 Canvas 粒子
+    ctx.clearRect(0, 0, W, H);
+
+    // 氛围星尘
+    for (const s of ambientStars) {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.phase += s.speed;
+      if (s.y < -10) { s.y = H + 10; s.x = Math.random() * W; }
+      if (s.x < -10) s.x = W + 10;
+      if (s.x > W + 10) s.x = -10;
+      const a = (0.18 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase))) * (awakened ? 0.55 : 0.92);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = s.hue;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 笔尖拖尾粒子
+    for (let i = trailParticles.length - 1; i >= 0; i--) {
+      const p = trailParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.985;
+      p.vy *= 0.985;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        trailParticles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.life * 0.92;
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (0.45 + 0.55 * p.life), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+
+    // 炽亮笔尖星核（Gemini 蓝紫电光流光核）
+    if (penTip) {
+      const g = ctx.createRadialGradient(penTip.x, penTip.y, 0, penTip.x, penTip.y, 26);
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.28, 'rgba(92, 184, 255, 0.94)');
+      g.addColorStop(0.62, 'rgba(155, 114, 203, 0.48)');
+      g.addColorStop(1, 'rgba(66, 133, 244, 0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(penTip.x, penTip.y, 26, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    if (!exiting) requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

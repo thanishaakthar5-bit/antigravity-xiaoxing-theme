@@ -1,0 +1,715 @@
+/* ============================================================================
+ *  小星专属主题 v1.0 · Xiaoxing Desktop Pet & 3-Pastel Light Themes
+ *  - 三套通透浅色主题：晨星暖雾 / 雾紫星云 / 晴空星露
+ *  - 7 套 3K/4K 透明小星形态 + 3 条 60fps 真动态透明循环 + 状态感应互动桌宠
+ *  - 精准聊天区金丝边框 + 消除输入框上方原生纯白渐隐横带
+ *  - 支持实时热重载：修改 theme.css 或替换 assets/ 与 assets/pet/ 自动刷新
+ * ============================================================================ */
+
+/* ---------- 1. 浅色主题一「晨星暖雾」(默认暖米白) ---------- */
+html[data-xl-theme="on"][data-xl-palette="cream"],
+html[data-xl-theme="on"]:not([data-xl-palette]) {
+  --xl-bg-canvas: #fbf4ef;
+  --xl-bg-canvas-2: #f6effb;
+  --xl-bg-sidebar: rgba(243, 236, 250, 0.84);
+  --xl-bg-surface: rgba(255, 251, 254, 0.78);
+  --xl-bg-surface-strong: rgba(255, 252, 255, 0.94);
+  --xl-bg-composer: rgba(255, 252, 255, 0.90);
+  --xl-bg-user-bubble: linear-gradient(135deg, rgba(124, 123, 246, 0.13) 0%, rgba(213, 136, 245, 0.12) 100%);
+  --xl-bg-hover: rgba(132, 125, 245, 0.10);
+  --xl-bg-active: rgba(132, 125, 245, 0.17);
+
+  --xl-text-primary: #272046;
+  --xl-text-secondary: #5d517c;
+  --xl-text-muted: #8b7ea8;
+
+  --xl-accent-blue: #7c7bf6;
+  --xl-accent-lilac: #c97df2;
+  --xl-accent-rose: #e44c8c;
+  --xl-accent-gold: #d9a74e;
+
+  --xl-border-soft: rgba(145, 130, 215, 0.22);
+  --xl-border-gold: rgba(217, 167, 78, 0.44);
+  --xl-shadow-composer: 0 10px 30px -10px rgba(74, 56, 130, 0.16), 0 0 0 1px rgba(217, 167, 78, 0.28);
+  --xl-shadow-composer-focus: 0 14px 36px -8px rgba(124, 123, 246, 0.26), 0 0 0 1.5px rgba(164, 134, 245, 0.58), 0 0 18px rgba(217, 167, 78, 0.22);
+
+  --xl-code-bg: linear-gradient(135deg, rgba(244, 237, 253, 0.90) 0%, rgba(252, 243, 249, 0.90) 100%);
+  --xl-code-text: #2d2352;
+  --xl-code-border: rgba(196, 162, 232, 0.46);
+  --xl-code-shadow: 0 4px 16px -8px rgba(102, 82, 168, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --xl-aurora-a: rgba(124, 123, 246, 0.13);
+  --xl-aurora-b: rgba(227, 148, 232, 0.13);
+  --xl-aurora-c: rgba(240, 184, 61, 0.08);
+  --xl-canvas-veil: rgba(251, 244, 239, 0.48);
+  --xl-standee-filter: drop-shadow(0 10px 26px rgba(110, 92, 185, 0.20));
+  --xl-ornament-shadow: drop-shadow(0 4px 12px rgba(68, 52, 128, 0.18));
+  --xl-bubble-bg: rgba(255, 252, 255, 0.96);
+  --xl-bubble-text: #32275c;
+
+  --color-background-primary: #fbf4ef;
+  --color-background-secondary: #f4ecf9;
+  --color-background-tertiary: #efe5f7;
+  --color-text-primary: #272046;
+  --color-text-secondary: #5d517c;
+  --color-border-primary: rgba(145, 130, 215, 0.24);
+  --background: #fbf4ef;
+  --foreground: #272046;
+  --card: rgba(255, 252, 255, 0.88);
+  --popover: rgba(255, 252, 255, 0.96);
+  --sidebar: rgba(243, 236, 250, 0.86);
+  --border: rgba(145, 130, 215, 0.24);
+  --ring: #8c7df5;
+}
+
+/* ---------- 2. 浅色主题二「雾紫星云」(梦幻熏衣草浅紫) ---------- */
+html[data-xl-theme="on"][data-xl-palette="lavender"] {
+  --xl-bg-canvas: #f2eefc;
+  --xl-bg-canvas-2: #f9eef8;
+  --xl-bg-sidebar: rgba(235, 227, 252, 0.86);
+  --xl-bg-surface: rgba(250, 247, 255, 0.80);
+  --xl-bg-surface-strong: rgba(252, 250, 255, 0.95);
+  --xl-bg-composer: rgba(252, 250, 255, 0.90);
+  --xl-bg-user-bubble: linear-gradient(135deg, rgba(132, 118, 248, 0.16) 0%, rgba(224, 136, 245, 0.15) 100%);
+  --xl-bg-hover: rgba(132, 118, 248, 0.12);
+  --xl-bg-active: rgba(132, 118, 248, 0.20);
+
+  --xl-text-primary: #261d4a;
+  --xl-text-secondary: #584a82;
+  --xl-text-muted: #8677b0;
+
+  --xl-accent-blue: #7872f6;
+  --xl-accent-lilac: #c875f2;
+  --xl-accent-rose: #e35092;
+  --xl-accent-gold: #d4a14c;
+
+  --xl-border-soft: rgba(148, 126, 224, 0.26);
+  --xl-border-gold: rgba(212, 161, 76, 0.44);
+  --xl-shadow-composer: 0 10px 30px -10px rgba(84, 58, 152, 0.18), 0 0 0 1px rgba(176, 142, 240, 0.34);
+  --xl-shadow-composer-focus: 0 14px 36px -8px rgba(132, 118, 248, 0.28), 0 0 0 1.5px rgba(176, 132, 248, 0.62), 0 0 20px rgba(224, 136, 245, 0.24);
+
+  --xl-code-bg: linear-gradient(135deg, rgba(238, 231, 254, 0.92) 0%, rgba(248, 236, 252, 0.92) 100%);
+  --xl-code-text: #2a2054;
+  --xl-code-border: rgba(176, 146, 234, 0.50);
+  --xl-code-shadow: 0 4px 16px -8px rgba(96, 70, 170, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --xl-aurora-a: rgba(132, 118, 248, 0.18);
+  --xl-aurora-b: rgba(227, 138, 238, 0.17);
+  --xl-aurora-c: rgba(236, 186, 92, 0.08);
+  --xl-canvas-veil: rgba(242, 238, 252, 0.48);
+  --xl-standee-filter: drop-shadow(0 10px 26px rgba(102, 80, 188, 0.22));
+  --xl-ornament-shadow: drop-shadow(0 4px 12px rgba(72, 52, 136, 0.20));
+  --xl-bubble-bg: rgba(252, 249, 255, 0.96);
+  --xl-bubble-text: #2c2058;
+
+  --color-background-primary: #f2eefc;
+  --color-background-secondary: #ebe3fa;
+  --color-background-tertiary: #e4d9f7;
+  --color-text-primary: #261d4a;
+  --color-text-secondary: #584a82;
+  --color-border-primary: rgba(148, 126, 224, 0.26);
+  --background: #f2eefc;
+  --foreground: #261d4a;
+  --card: rgba(250, 247, 255, 0.90);
+  --popover: rgba(252, 250, 255, 0.96);
+  --sidebar: rgba(235, 227, 252, 0.88);
+  --border: rgba(148, 126, 224, 0.26);
+  --ring: #907ef6;
+}
+
+/* ---------- 3. 浅色主题三「晴空星露」(清透冰蓝晴空微樱) ---------- */
+html[data-xl-theme="on"][data-xl-palette="sky"] {
+  --xl-bg-canvas: #eef4fd;
+  --xl-bg-canvas-2: #f7f0fb;
+  --xl-bg-sidebar: rgba(232, 240, 253, 0.86);
+  --xl-bg-surface: rgba(248, 251, 255, 0.82);
+  --xl-bg-surface-strong: rgba(251, 253, 255, 0.95);
+  --xl-bg-composer: rgba(251, 253, 255, 0.90);
+  --xl-bg-user-bubble: linear-gradient(135deg, rgba(106, 148, 248, 0.14) 0%, rgba(196, 138, 246, 0.13) 100%);
+  --xl-bg-hover: rgba(106, 148, 248, 0.11);
+  --xl-bg-active: rgba(106, 148, 248, 0.18);
+
+  --xl-text-primary: #1f274c;
+  --xl-text-secondary: #4e5a84;
+  --xl-text-muted: #7c89b0;
+
+  --xl-accent-blue: #6a8cf8;
+  --xl-accent-lilac: #b584f6;
+  --xl-accent-rose: #e35d9d;
+  --xl-accent-gold: #d6a452;
+
+  --xl-border-soft: rgba(120, 152, 228, 0.26);
+  --xl-border-gold: rgba(214, 164, 82, 0.42);
+  --xl-shadow-composer: 0 10px 30px -10px rgba(56, 84, 152, 0.16), 0 0 0 1px rgba(138, 170, 240, 0.34);
+  --xl-shadow-composer-focus: 0 14px 36px -8px rgba(106, 140, 248, 0.26), 0 0 0 1.5px rgba(124, 156, 248, 0.60), 0 0 20px rgba(214, 164, 82, 0.20);
+
+  --xl-code-bg: linear-gradient(135deg, rgba(233, 241, 254, 0.92) 0%, rgba(244, 237, 252, 0.92) 100%);
+  --xl-code-text: #222b54;
+  --xl-code-border: rgba(146, 174, 236, 0.50);
+  --xl-code-shadow: 0 4px 16px -8px rgba(64, 92, 164, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+
+  --xl-aurora-a: rgba(112, 162, 250, 0.18);
+  --xl-aurora-b: rgba(216, 146, 242, 0.14);
+  --xl-aurora-c: rgba(242, 198, 108, 0.08);
+  --xl-canvas-veil: rgba(238, 244, 253, 0.48);
+  --xl-standee-filter: drop-shadow(0 10px 26px rgba(72, 102, 184, 0.20));
+  --xl-ornament-shadow: drop-shadow(0 4px 12px rgba(56, 80, 146, 0.18));
+  --xl-bubble-bg: rgba(250, 253, 255, 0.96);
+  --xl-bubble-text: #232c58;
+
+  --color-background-primary: #eef4fd;
+  --color-background-secondary: #e6eefc;
+  --color-background-tertiary: #dce7fa;
+  --color-text-primary: #1f274c;
+  --color-text-secondary: #4e5a84;
+  --color-border-primary: rgba(120, 152, 228, 0.26);
+  --background: #eef4fd;
+  --foreground: #1f274c;
+  --card: rgba(248, 251, 255, 0.90);
+  --popover: rgba(251, 253, 255, 0.96);
+  --sidebar: rgba(232, 240, 253, 0.88);
+  --border: rgba(120, 152, 228, 0.26);
+  --ring: #6a8cf8;
+}
+
+/* ---------- 4. 全局梦幻小星基底与柔和光晕 ---------- */
+html[data-xl-theme="on"],
+html[data-xl-theme="on"] body {
+  background-color: var(--xl-bg-canvas) !important;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 14% 8%, var(--xl-aurora-a) 0%, transparent 66%),
+    radial-gradient(ellipse 62% 56% at 88% 88%, var(--xl-aurora-b) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 38% at 78% 14%, var(--xl-aurora-c) 0%, transparent 64%),
+    linear-gradient(145deg, var(--xl-bg-canvas) 0%, var(--xl-bg-canvas-2) 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--xl-text-primary) !important;
+}
+
+html[data-xl-theme="on"] body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 99990;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #7c7bf6 18%,
+    #d588f5 46%,
+    #e8c67d 68%,
+    #e44c8c 86%,
+    transparent 100%
+  );
+  opacity: 0.85;
+}
+
+/* ---------- 5. 宿主主容器透明融合 + 消除输入框上方纯白渐隐带 ---------- */
+html[data-xl-theme="on"] #root,
+html[data-xl-theme="on"] [data-xl-role="app-shell"],
+html[data-xl-theme="on"] [data-xl-role="main-canvas"],
+html[data-xl-theme="on"] [data-testid="conversation-view"] {
+  background-color: transparent !important;
+}
+
+/* 彻底消除 Antigravity 原生纯白底部渐隐条（输入框上方横带：含实体层、外层包裹、伪元素、Tailwind 渐变与阴影） */
+html[data-xl-theme="on"] [data-xl-fade-fix="true"],
+html[data-xl-theme="on"] [data-xl-fade-fix="true"]::before,
+html[data-xl-theme="on"] [data-xl-fade-fix="true"]::after,
+html[data-xl-theme="on"] [data-testid="agent-input-box"]::before,
+html[data-xl-theme="on"] [data-testid="agent-input-box"]::after,
+html[data-xl-theme="on"] #root div:has(> [data-testid="agent-input-box"]),
+html[data-xl-theme="on"] #root div:has(> [data-testid="agent-input-box"])::before,
+html[data-xl-theme="on"] #root div:has(> [data-testid="agent-input-box"])::after,
+html[data-xl-theme="on"] #root div:has(> div > [data-testid="agent-input-box"]),
+html[data-xl-theme="on"] #root div:has(> div > [data-testid="agent-input-box"])::before,
+html[data-xl-theme="on"] #root div:has(> div > [data-testid="agent-input-box"])::after,
+html[data-xl-theme="on"] #root div:has(> div > div > [data-testid="agent-input-box"]),
+html[data-xl-theme="on"] #root div:has(> div > div > [data-testid="agent-input-box"])::before,
+html[data-xl-theme="on"] #root div:has(> div > div > [data-testid="agent-input-box"])::after,
+html[data-xl-theme="on"] #root div:has(> div > div > div > [data-testid="agent-input-box"]),
+html[data-xl-theme="on"] #root div:has(> div > div > div > [data-testid="agent-input-box"])::before,
+html[data-xl-theme="on"] #root div:has(> div > div > div > [data-testid="agent-input-box"])::after,
+html[data-xl-theme="on"] #root div:has(> [data-testid="agent-input-box"]) > div:empty,
+html[data-xl-theme="on"] #root div:has(> div > [data-testid="agent-input-box"]) > div:empty,
+html[data-xl-theme="on"] #root div:has(> div > div > [data-testid="agent-input-box"]) > div:empty,
+html[data-xl-theme="on"] #root div:has(+ [data-testid="agent-input-box"]):empty,
+html[data-xl-theme="on"] #root div:has(+ div [data-testid="agent-input-box"])::after,
+html[data-xl-theme="on"] #root [class*="bg-gradient-to-t"]:not(button):not([role="button"]):not([data-testid="send-button"]):not(.agy-send-button),
+html[data-xl-theme="on"] #root [class*="bg-linear-to-t"]:not(button):not([role="button"]):not([data-testid="send-button"]):not(.agy-send-button),
+html[data-xl-theme="on"] #root [class*="bg-gradient-to-b"][class*="pointer-events-none"],
+html[data-xl-theme="on"] #root [class*="bg-linear-to-b"][class*="pointer-events-none"],
+html[data-xl-theme="on"] #root [class*="pointer-events-none"][class*="from-"],
+html[data-xl-theme="on"] #root [class*="pointer-events-none"][class*="gradient"],
+html[data-xl-theme="on"] #root [class*="pointer-events-none"][style*="gradient"],
+html[data-xl-theme="on"] [data-testid="conversation-view"] [style*="linear-gradient"]:not(button):not([role="button"]):not(pre):not(code):not([data-testid="send-button"]):not(.agy-send-button),
+html[data-xl-theme="on"] [data-testid="conversation-view"] [class*="sticky"][class*="bottom"]:empty,
+html[data-xl-theme="on"] [data-testid="conversation-view"] [class*="absolute"][class*="bottom"]:empty {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-xl-theme="on"] [data-xl-role="sidebar"] {
+  background-color: var(--xl-bg-sidebar) !important;
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--xl-border-gold) !important;
+  box-shadow: 4px 0 24px -12px rgba(74, 56, 130, 0.16);
+}
+
+html[data-xl-theme="on"] [data-xl-role="header"] {
+  background-color: transparent !important;
+  border-bottom-color: var(--xl-border-soft) !important;
+}
+
+html[data-xl-theme="on"] [data-xl-surface="canvas"] {
+  background-color: var(--xl-canvas-veil, rgba(251, 244, 239, 0.48)) !important;
+}
+html[data-xl-theme="on"] [data-xl-surface="card"] {
+  background-color: var(--xl-bg-surface) !important;
+  border-color: var(--xl-border-soft) !important;
+}
+
+html[data-xl-theme="on"] [role="menu"],
+html[data-xl-theme="on"] [role="listbox"] {
+  backdrop-filter: blur(14px);
+  border-color: var(--xl-border-gold) !important;
+  box-shadow: 0 14px 36px -10px rgba(45, 37, 88, 0.22) !important;
+}
+
+/* ---------- 6. 聊天输入框 ---------- */
+html[data-xl-theme="on"] [data-testid="agent-input-box"] {
+  position: relative;
+  background: var(--xl-bg-composer) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--xl-border-gold) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--xl-shadow-composer) !important;
+  transition: box-shadow 240ms ease, border-color 240ms ease, transform 240ms ease;
+}
+
+html[data-xl-theme="on"] [data-testid="agent-input-box"]:focus-within {
+  border-color: var(--xl-accent-blue) !important;
+  box-shadow: var(--xl-shadow-composer-focus) !important;
+}
+
+html[data-xl-theme="on"] [data-testid="agent-input-box"] textarea,
+html[data-xl-theme="on"] [data-testid="agent-input-box"] [contenteditable="true"] {
+  color: var(--xl-text-primary) !important;
+  caret-color: var(--xl-accent-rose) !important;
+}
+
+html[data-xl-theme="on"] [data-testid="send-button"]:not(:disabled),
+html[data-xl-theme="on"] .agy-send-button:not(:disabled) {
+  background: linear-gradient(135deg, #7c7bf6 0%, #b97ef4 56%, #e45b9a 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(232, 198, 125, 0.55) !important;
+  box-shadow: 0 4px 14px -3px rgba(124, 123, 246, 0.52) !important;
+  transition: transform 160ms ease, box-shadow 180ms ease, filter 180ms ease !important;
+}
+
+html[data-xl-theme="on"] [data-testid="send-button"]:not(:disabled):hover,
+html[data-xl-theme="on"] .agy-send-button:not(:disabled):hover {
+  filter: brightness(1.07);
+  box-shadow: 0 6px 18px -2px rgba(228, 91, 154, 0.50), 0 0 10px rgba(232, 198, 125, 0.40) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- 7. 代码块 / text 框、引用与滚动条 ---------- */
+html[data-xl-theme="on"] pre {
+  background: var(--xl-code-bg) !important;
+  color: var(--xl-code-text) !important;
+  border: 1px solid var(--xl-code-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--xl-code-shadow) !important;
+}
+html[data-xl-theme="on"] pre code,
+html[data-xl-theme="on"] pre span {
+  color: var(--xl-code-text);
+}
+html[data-xl-theme="on"] pre > div:first-child,
+html[data-xl-theme="on"] pre button {
+  color: #6b5d8e !important;
+}
+
+html[data-xl-theme="on"] blockquote {
+  border-left: 3px solid var(--xl-accent-gold) !important;
+  background: var(--xl-bg-hover) !important;
+  border-radius: 0 10px 10px 0;
+}
+
+html[data-xl-theme="on"] ::selection {
+  background: rgba(190, 126, 245, 0.28) !important;
+}
+
+html[data-xl-theme="on"] ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+html[data-xl-theme="on"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-xl-theme="on"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(124, 123, 246, 0.36), rgba(213, 136, 245, 0.38), rgba(217, 167, 78, 0.36));
+  border-radius: 999px;
+}
+html[data-xl-theme="on"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(124, 123, 246, 0.62), rgba(228, 76, 140, 0.56), rgba(232, 198, 125, 0.60));
+}
+
+/* ============================================================================
+ *  8. 氛围特效层 & 精准聊天区边框层
+ * ============================================================================ */
+#xl-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: auto !important;
+  transition: opacity 280ms ease;
+}
+html:not([data-xl-theme="on"]) #xl-stage,
+html:not([data-xl-theme="on"]) #xl-pet-wrap,
+html:not([data-xl-theme="on"]) #xl-peeker-wrap {
+  display: none !important;
+}
+
+html[data-xl-intensity="soft"] #xl-stage {
+  --xl-filigree-opacity: 0.64;
+  --xl-pendant-opacity: 0.85;
+  --xl-sparkle-opacity: 0.68;
+}
+html[data-xl-intensity="rich"] #xl-stage {
+  --xl-filigree-opacity: 0.90;
+  --xl-pendant-opacity: 0.96;
+  --xl-sparkle-opacity: 0.92;
+}
+html[data-xl-intensity="vivid"] #xl-stage {
+  --xl-filigree-opacity: 1;
+  --xl-pendant-opacity: 1;
+  --xl-sparkle-opacity: 1;
+}
+
+#xl-pendant {
+  position: fixed;
+  top: var(--xl-pendant-top, 56px);
+  right: var(--xl-pendant-right, 10px);
+  width: 50px;
+  height: auto;
+  z-index: 65;
+  opacity: var(--xl-pendant-opacity, 0.96);
+  filter: var(--xl-ornament-shadow);
+  transform-origin: 50% 4%;
+  animation: xl-pendant-sway 7.4s ease-in-out infinite;
+  transition: opacity 280ms ease, top 200ms ease, right 200ms ease;
+}
+
+#xl-filigree-tl {
+  position: fixed;
+  top: var(--xl-frame-top, 54px);
+  left: var(--xl-frame-left, 14px);
+  width: 104px;
+  height: auto;
+  z-index: 65;
+  opacity: var(--xl-filigree-opacity, 0.90);
+  filter: var(--xl-ornament-shadow);
+  transition: left 200ms ease, top 200ms ease, opacity 280ms ease;
+}
+
+#xl-filigree-bl {
+  position: fixed;
+  bottom: var(--xl-frame-bottom, 12px);
+  left: var(--xl-frame-left, 14px);
+  width: 78px;
+  height: auto;
+  z-index: 65;
+  opacity: calc(var(--xl-filigree-opacity, 0.90) * 0.80);
+  transform: scaleY(-1);
+  filter: var(--xl-ornament-shadow);
+  transition: left 200ms ease, bottom 200ms ease, opacity 280ms ease;
+}
+
+#xl-sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--xl-sparkle-opacity, 0.92);
+  transition: opacity 320ms ease;
+}
+
+.xl-star {
+  position: absolute;
+  width: var(--s, 28px);
+  height: var(--s, 28px);
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  opacity: 0;
+  object-fit: contain;
+  will-change: transform, opacity;
+  animation: xl-star-twinkle var(--d, 5.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* ============================================================================
+ *  9. 小星桌宠系统（7 套超清形态 + 3 条 60fps 真动态循环）
+ * ============================================================================ */
+#xl-pet-wrap {
+  position: fixed;
+  right: 12px;
+  bottom: 4px;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+#xl-pet-wrap[data-interactive="true"] #xl-pet-body {
+  pointer-events: auto;
+  cursor: grab;
+}
+#xl-pet-wrap.is-dragging #xl-pet-body {
+  cursor: grabbing;
+}
+
+#xl-pet-body {
+  position: relative;
+  height: calc(min(62vh, 540px) * var(--xl-pet-scale, 1));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: var(--xl-pet-alpha, 0.88);
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+#xl-pet-img,
+#xl-pet-video {
+  height: 100%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transform-origin: bottom center;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  transition: opacity 220ms ease;
+}
+#xl-pet-img {
+  filter: var(--xl-standee-filter);
+}
+
+#xl-pet-video {
+  display: none;
+}
+#xl-pet-wrap[data-live-active="true"] #xl-pet-video {
+  display: block;
+}
+#xl-pet-wrap[data-live-active="true"] #xl-pet-img {
+  display: none;
+}
+
+#xl-pet-wrap[data-pose="idle"] #xl-pet-img { animation: xl-pet-breathe 6.2s ease-in-out infinite; }
+#xl-pet-wrap[data-pose="thinking"] #xl-pet-img { animation: xl-pet-think 4.6s ease-in-out infinite; }
+#xl-pet-wrap[data-pose="happy"] #xl-pet-img,
+#xl-pet-wrap[data-pose="greet"] #xl-pet-img { animation: xl-pet-joy 3.6s ease-in-out infinite; }
+#xl-pet-wrap[data-pose="magic"] #xl-pet-img {
+  animation: xl-pet-magic 4.2s ease-in-out infinite;
+  filter: var(--xl-standee-filter) drop-shadow(0 0 18px rgba(213, 136, 245, 0.36));
+}
+#xl-pet-wrap[data-pose="coffee"] #xl-pet-img { animation: xl-pet-sway 7.2s ease-in-out infinite; }
+#xl-pet-wrap[data-pose="sleepy"] #xl-pet-img { animation: xl-pet-doze 5.8s ease-in-out infinite; }
+
+#xl-pet-wrap.is-boing #xl-pet-img,
+#xl-pet-wrap.is-boing #xl-pet-video {
+  animation: xl-pet-boing 620ms cubic-bezier(0.22, 1.38, 0.36, 1) forwards !important;
+}
+
+#xl-pet-bubble {
+  position: absolute;
+  bottom: calc(100% - 14px);
+  right: 16%;
+  max-width: 240px;
+  padding: 8px 13px;
+  border-radius: 16px 16px 4px 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  background: var(--xl-bubble-bg, rgba(255, 252, 255, 0.96));
+  color: var(--xl-bubble-text, #32275c);
+  border: 1px solid rgba(217, 167, 78, 0.65);
+  box-shadow: 0 10px 26px -8px rgba(74, 56, 130, 0.32), 0 0 12px rgba(213, 136, 245, 0.24);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1.25, 0.36, 1);
+  z-index: 4;
+}
+#xl-pet-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#xl-pet-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(29, 23, 56, 0.88);
+  border: 1px solid rgba(232, 198, 125, 0.50);
+  box-shadow: 0 8px 22px rgba(14, 9, 36, 0.42);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+  z-index: 5;
+  white-space: nowrap;
+}
+#xl-pet-wrap[data-interactive="true"]:hover #xl-pet-bar {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+#xl-pet-bar button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e6defa;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: all 140ms ease;
+}
+#xl-pet-bar button:hover { background: rgba(124, 123, 246, 0.32); color: #fff; }
+#xl-pet-bar button.active {
+  background: linear-gradient(135deg, rgba(124,123,246,0.72), rgba(213,136,245,0.65));
+  border-color: rgba(232, 198, 125, 0.72);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ============================================================================
+ *  10. 聊天输入框顶边可互动 Q 版小星
+ * ============================================================================ */
+#xl-peeker-wrap {
+  position: fixed;
+  z-index: 75;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  user-select: none;
+}
+#xl-peeker-wrap[data-visible="true"] { opacity: 1; }
+
+#xl-chibi-peeker {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+  cursor: grab;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 10px rgba(58, 42, 118, 0.24));
+  transform-origin: bottom center;
+  animation: xl-peeker-bob 4.8s ease-in-out infinite;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+#xl-peeker-wrap.is-dragging #xl-chibi-peeker {
+  cursor: grabbing;
+  animation: none;
+  filter: drop-shadow(0 8px 18px rgba(124, 123, 246, 0.45));
+}
+#xl-chibi-peeker:hover {
+  filter: drop-shadow(0 6px 16px rgba(132, 118, 245, 0.42)) brightness(1.04);
+}
+#xl-peeker-wrap.is-happy #xl-chibi-peeker {
+  animation: xl-peeker-hop 620ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  filter: drop-shadow(0 6px 18px rgba(228, 76, 140, 0.42)) drop-shadow(0 0 10px rgba(240, 184, 61, 0.45));
+}
+
+#xl-peeker-bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 4px;
+  right: auto;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  background: var(--xl-bubble-bg, rgba(255, 252, 255, 0.96));
+  color: var(--xl-bubble-text, #32275c);
+  border: 1px solid rgba(217, 167, 78, 0.60);
+  box-shadow: 0 8px 22px -6px rgba(74, 56, 130, 0.30), 0 0 10px rgba(213, 136, 245, 0.22);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+#xl-peeker-wrap[data-bubble-side="right"] #xl-peeker-bubble {
+  left: auto;
+  right: 4px;
+  border-radius: 14px 14px 4px 14px;
+}
+#xl-peeker-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.xl-burst-star {
+  position: absolute;
+  left: var(--bx, 50%);
+  top: var(--by, 32%);
+  width: var(--bs, 24px);
+  height: var(--bs, 24px);
+  pointer-events: none;
+  object-fit: contain;
+  animation: xl-burst-fly 920ms cubic-bezier(0.16, 0.9, 0.28, 1) forwards;
+  filter: drop-shadow(0 0 8px rgba(232, 198, 125, 0.78));
+  z-index: 6;
+}
+
+@keyframes xl-pendant-sway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+@keyframes xl-peeker-bob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-2.5px) rotate(0.7deg); } }
+@keyframes xl-peeker-hop {
+  0%   { transform: translateY(0px) scale(1, 1); }
+  25%  { transform: translateY(-10px) scale(1.06, 0.96) rotate(-3deg); }
+  55%  { transform: translateY(-3px) scale(0.98, 1.04) rotate(2.5deg); }
+  80%  { transform: translateY(-6px) scale(1.02, 0.99) rotate(-1deg); }
+  100% { transform: translateY(0px) scale(1, 1) rotate(0deg); }
+}
+@keyframes xl-pet-breathe { 0%, 100% { transform: translateY(0px) scaleY(1) rotate(0deg); } 50% { transform: translateY(-4px) scaleY(1.008) rotate(0.35deg); } }
+@keyframes xl-pet-think { 0%, 100% { transform: translateY(0px) rotate(-0.5deg); } 50% { transform: translateY(-5px) rotate(0.7deg); } }
+@keyframes xl-pet-joy { 0%, 100% { transform: translateY(0px) rotate(-0.8deg); } 50% { transform: translateY(-7px) rotate(1.1deg); } }
+@keyframes xl-pet-magic { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-6px) scale(1.012); } }
+@keyframes xl-pet-sway { 0%, 100% { transform: rotate(-0.8deg) translateY(0px); } 50% { transform: rotate(0.9deg) translateY(-3px); } }
+@keyframes xl-pet-doze { 0%, 100% { transform: rotate(0deg) translateY(0px); } 45% { transform: rotate(1.6deg) translateY(2px); } 70% { transform: rotate(-0.4deg) translateY(-1px); } }
+@keyframes xl-pet-boing {
+  0%   { transform: translateY(0px) scale(1, 1); }
+  25%  { transform: translateY(-14px) scale(1.04, 0.96) rotate(-2deg); }
+  55%  { transform: translateY(-2px) scale(0.98, 1.03) rotate(1.8deg); }
+  80%  { transform: translateY(-6px) scale(1.01, 0.99) rotate(-0.6deg); }
+  100% { transform: translateY(0px) scale(1, 1) rotate(0deg); }
+}
+@keyframes xl-burst-fly {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot, 65deg)); }
+}
+@keyframes xl-star-twinkle {
+  0%, 100% { opacity: 0.22; transform: translateY(0px) scale(0.78) rotate(-8deg); }
+  50% { opacity: 0.96; transform: translateY(-12px) scale(1.14) rotate(14deg); }
+}
