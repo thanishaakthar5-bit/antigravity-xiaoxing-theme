@@ -383,6 +383,7 @@
             let peekerHappyTimer = null;
             let peekerLineIdx = 0;
             let isPeekerHappy = false;
+            let isPeekerDragging = false;
 
             // 桌宠状态机变量
             let currentPose = 'greet';
@@ -830,6 +831,7 @@
                     const dy = e.clientY - peekerDrag.startY;
                     if (!peekerDrag.moved && Math.hypot(dx, dy) > 6) {
                         peekerDrag.moved = true;
+                        isPeekerDragging = true;
                         peekerWrap.classList.add('is-dragging');
                     }
                     if (peekerDrag.moved) {
@@ -847,6 +849,7 @@
                     if (!peekerDrag) return;
                     const st = peekerDrag;
                     peekerDrag = null;
+                    isPeekerDragging = false;
                     peekerWrap.classList.remove('is-dragging');
                     if (st.moved) {
                         const r = peekerWrap.getBoundingClientRect();
@@ -1000,6 +1003,7 @@
 
             // 5. 动态定位趴边 Q 版小星（优先使用自定义拖拽位置，默认靠输入框顶边左侧彻底避开右侧提交按钮）
             function positionChibiPeeker() {
+                if (isPeekerDragging) return;
                 const wrap = document.getElementById('xl-peeker-wrap');
                 if (!wrap) return;
                 if (!prefs.enabled || !prefs.showPeeker) {
@@ -1009,44 +1013,47 @@
                 }
                 wrap.style.display = '';
 
-                const boxes = Array.from(document.querySelectorAll('[data-testid="agent-input-box"]')).filter((b) => {
-                    const r = b.getBoundingClientRect();
-                    return r.width > 180 && r.height > 40 && r.bottom > 0 && r.top < window.innerHeight;
-                });
-
-                if (boxes.length === 0 && !prefs.peekerPos) {
-                    wrap.setAttribute('data-visible', 'false');
-                    return;
-                }
-
-                const target = boxes.length > 0
-                    ? boxes.sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0]
-                    : null;
-                const rect = target ? target.getBoundingClientRect() : null;
-                const peekerW = rect ? Math.min(98, Math.max(78, Math.round(rect.width * 0.135))) : 90;
-                const peekerH = Math.round(peekerW * (295 / 320));
+                const hasCustomPos = Boolean(
+                    prefs.peekerPos && typeof prefs.peekerPos.left === 'number' && typeof prefs.peekerPos.top === 'number'
+                );
 
                 let left = 0;
                 let top = 0;
-                if (prefs.peekerPos && typeof prefs.peekerPos.left === 'number' && typeof prefs.peekerPos.top === 'number') {
+                let peekerW = 90;
+
+                if (hasCustomPos) {
+                    const peekerH = Math.round(peekerW * (295 / 320));
                     left = Math.max(8, Math.min(window.innerWidth - peekerW - 8, Math.round(prefs.peekerPos.left)));
                     top = Math.max(40, Math.min(window.innerHeight - peekerH - 8, Math.round(prefs.peekerPos.top)));
-                } else if (rect) {
-                    // 默认挪至输入框顶边左侧，彻底避开选项卡片右侧的提交按钮
+                } else {
+                    const boxes = Array.from(document.querySelectorAll('[data-testid="agent-input-box"]')).filter((b) => {
+                        const r = b.getBoundingClientRect();
+                        return r.width > 180 && r.height > 40 && r.bottom > 80 && r.top < window.innerHeight;
+                    });
+                    if (boxes.length === 0) {
+                        wrap.setAttribute('data-visible', 'false');
+                        return;
+                    }
+                    // 优先锁定最靠近窗口底部、面积最大的主聊天输入框，防止多输入区来回跳变
+                    const target = boxes.sort((a, b) => {
+                        const ra = a.getBoundingClientRect();
+                        const rb = b.getBoundingClientRect();
+                        return (rb.bottom + rb.width * 0.5) - (ra.bottom + ra.width * 0.5);
+                    })[0];
+                    const rect = target.getBoundingClientRect();
+                    peekerW = Math.min(96, Math.max(80, Math.round(rect.width * 0.135)));
+                    const peekerH = Math.round(peekerW * (295 / 320));
                     left = Math.round(rect.left + 20);
                     top = Math.round(rect.top - peekerH + 10);
                     if (top < 36 || left < 40) {
                         wrap.setAttribute('data-visible', 'false');
                         return;
                     }
-                } else {
-                    wrap.setAttribute('data-visible', 'false');
-                    return;
                 }
 
-                wrap.style.width = `${peekerW}px`;
-                wrap.style.left = `${left}px`;
-                wrap.style.top = `${top}px`;
+                if (wrap.style.width !== `${peekerW}px`) wrap.style.width = `${peekerW}px`;
+                if (Math.abs((parseInt(wrap.style.left, 10) || 0) - left) > 1) wrap.style.left = `${left}px`;
+                if (Math.abs((parseInt(wrap.style.top, 10) || 0) - top) > 1) wrap.style.top = `${top}px`;
                 wrap.setAttribute('data-bubble-side', left > window.innerWidth * 0.62 ? 'right' : 'left');
                 wrap.setAttribute('data-visible', 'true');
             }
